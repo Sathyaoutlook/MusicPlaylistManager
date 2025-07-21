@@ -1,0 +1,67 @@
+{% extends "base_music.html" %}
+
+{% block title %}{{ playlist.name }}{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h1 class="card-title text-center mb-2">{{ playlist.name }}</h1>
+    <p class="lead text-center text-muted mb-4">
+        <span class="badge badge-genre me-2">{{ playlist.genre }}</span>
+        {{ playlist.description }}
+    </p>
+    <hr class="my-4">
+
+    <h3 class="mb-3"><i class="fas fa-music me-2"></i>Songs in this Playlist ({{ playlist.songs|length }})</h3>
+    {% if playlist.songs %}
+        <ul class="list-group mb-4">
+            {% for song in playlist.songs %}
+                <li class="list-group-item song-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ url_for('static', filename='images/album_art/' + (song.album_art or 'default_album.png')) }}" alt="Album Art" class="album-art-small">
+                        <div>
+                            <h5 class="mb-0 text-dark">{{ song.title }}</h5>
+                            <small class="text-muted">{{ song.artist }}</small>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('delete_song', playlist_id=playlist.id, song_id=song.id) }}" 
+                           class="btn btn-sm btn-outline-danger" 
+                           onclick="return confirm('Are you sure you want to remove {{ song.title }} from this playlist?');">
+                            <i class="fas fa-minus-circle"></i> Remove
+                        </a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info text-center mb-4" role="alert">
+            No songs in this playlist yet. Add some below!
+        </div>
+    {% endif %}
+
+    <h4 class="mb-3">Add a New Song</h4>
+    <form method="POST" action="{{ url_for('add_song', playlist_id=playlist.id) }}">
+        <div class="mb-3">
+            <label for="title" class="form-label">Song Title:</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{ song_title_input or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="artist" class="form-label">Artist:</label>
+            <input type="text" class="form-control" id="artist" name="artist" value="{{ song_artist_input or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="album_art" class="form-label">Album Art Filename (e.g., 'artist_album.jpg'):</label>
+            <input type="text" class="form-control" id="album_art" name="album_art" value="{{ song_album_input or '' }}" placeholder="Optional: Leave blank for default art">
+            <div class="form-text">Place image files in `static/images/album_art/` folder.</div>
+        </div>
+        <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-plus me-2"></i>Add Song</button>
+        </div>
+    </form>
+
+    <hr class="my-4">
+    <div class="text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Back to Playlists</a>
+    </div>
+</div>
+{% endblock %}

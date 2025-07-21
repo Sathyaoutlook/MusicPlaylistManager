@@ -1,0 +1,27 @@
+{% extends "base_music.html" %}
+
+{% block title %}Create New Playlist{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center mb-4">Create a New Music Playlist</h2>
+    <form method="POST" action="{{ url_for('create_playlist') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label"><i class="fas fa-compact-disc me-2"></i>Playlist Name:</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ name or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="genre" class="form-label"><i class="fas fa-tag me-2"></i>Genre:</label>
+            <input type="text" class="form-control" id="genre" name="genre" value="{{ genre or '' }}" required placeholder="e.g., Pop, Rock, Electronic">
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label"><i class="fas fa-info-circle me-2"></i>Description (Optional):</label>
+            <textarea class="form-control" id="description" name="description" rows="3">{{ description or '' }}</textarea>
+        </div>
+        <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-plus-square me-2"></i>Create Playlist</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
